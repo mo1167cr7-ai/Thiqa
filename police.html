@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشرطة والكليات العسكرية - ثقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#080808;color:#fff;text-align:center}
+header{background:#fff;padding:15px;border-bottom:5px solid #D6AD60} header h1{font-family:'Cairo';font-weight:900;color:#000;font-size:85px;line-height:1.3;letter-spacing:18px;padding-right:18px;margin:0} header p{color:#555;font-weight:bold;margin:0}
+main{max-width:1100px;margin:auto;padding:30px 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0} .col-btn{background:#1c1c1c;border:2px solid #D6AD60;color:#fff;padding:20px 10px;border-radius:14px;cursor:pointer;font-weight:bold;font-size:16px} .col-btn:hover{background:#D6AD60;color:#000} .col-btn span{font-size:35px;display:block;margin-bottom:8px}
+#details{display:none;background:#fff;color:#222;padding:25px;border-radius:14px;margin-top:20px;text-align:right} #details h2{color:#101C35} #details h3{color:#B58A42}
+.tag{display:inline-block;background:#101C35;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;margin:4px}
+.papers{background:#FFF6E5;padding:15px;border-radius:10px;margin-top:15px}
+.wa{display:block;background:#25D366;color:#fff;text-decoration:none;padding:15px;border-radius:10px;text-align:center;font-weight:bold;margin-top:15px}
+.home{display:inline-block;background:#D6AD60;color:#000;text-decoration:none;padding:13px 25px;border-radius:8px;margin-top:25px;font-weight:bold}
+@media(max-width:600px){header h1{font-size:60px;letter-spacing:10px} .grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header onclick="location.href='index.html'"><h1>ثقة</h1><p>الشرطة والكليات العسكرية - كل البيانات كاملة</p></header>
+<main>
+<h2 style="color:#D6AD60">اختر الكلية اللي عايز تقدم فيها</h2>
+<p>دوس على أي كلية وشوف شروطها وأوراقها ومدة الدراسة</p>
+<div class="grid" id="cols"></div>
+<section id="details">
+<h2 id="cName"></h2>
+<div id="tags"></div>
+<h3>الشروط العامة:</h3><ul id="conds"></ul>
+<h3>مدة الدراسة والمؤهل:</h3><p id="study"></p>
+<h3>الأوراق المطلوبة:</h3><div class="papers"><ul id="papersList"></ul></div>
+<p style="background:#FFF6E5;padding:10px;border-radius:8px;font-size:14px"><b>تنبيه:</b> الشروط والمجموع والطول والوزن بتتغير كل سنة حسب إعلان وزارة الداخلية ووزارة الدفاع. لازم تراجع الإعلان الرسمي.</p>
+<a id="wa" class="wa" target="_blank">استفسر واتساب عن الكلية دي</a>
+</section>
+<a href="index.html" class="home">⬅ العودة للصفحة الرئيسية</a>
+</main>
+<script>
+const colleges=[
+{icon:"👮",name:"كلية الشرطة",type:"وزارة الداخلية",study:"4 سنوات - ليسانس حقوق + دبلوم علوم شرطية - رتبة ملازم",conds:["مصري الجنسية ومن أبوين مصريين","حسن السير والسلوك","ألا يزيد السن عن 22 سنة في 1 أكتوبر","اللياقة الطبية والبدنية والنفسية","ألا يقل الطول عن 170 سم","اجتياز اختبارات القدرات والهيئة","ألا يكون سبق الحكم عليه في جناية"],papers:["أصل شهادة الميلاد المميكنة","أصل شهادة الثانوية العامة / الأزهرية","صورة بطاقة الطالب وولي الأمر","صحيفة الحالة الجنائية","قيد عائلي للوالد والجد","6 صور شخصية","موافقة ولي الأمر","ملف التقديم"]},
+{icon:"🎖️",name:"الكلية الحربية",type:"وزارة الدفاع",study:"4 سنوات - بكالوريوس علوم عسكرية - رتبة ملازم",conds:["مصري الجنسية ومن أبوين مصريين","حسن السير والسلوك","ألا يزيد السن عن 21 سنة","الحصول على الثانوية العامة علمي / أدبي","اللياقة الطبية والبدنية","ألا يقل الطول عن 170 سم","اجتياز قفزة الثقة والاختبارات"],papers:["شهادة الميلاد المميكنة","شهادة الثانوية العامة","صورة البطاقة للطالب وولي الأمر","صحيفة الحالة الجنائية","قيد عائلي","صور شخصية","موافقة ولي الأمر"]},
+{icon:"⚓",name:"الكلية البحرية",type:"وزارة الدفاع",study:"4 سنوات - بكالوريوس علوم بحرية - رتبة ملازم بحري",conds:["مصري الجنسية","ثانوية عامة علمي رياضة / علوم","ألا يزيد السن عن 21 سنة","إجادة السباحة","اللياقة الطبية والبدنية","ألا يقل الطول عن 170 سم"],papers:["شهادة الميلاد","شهادة الثانوية","صورة البطاقة","صحيفة الحالة الجنائية","قيد عائلي","صور شخصية"]},
+{icon:"✈️",name:"الكلية الجوية",type:"وزارة الدفاع",study:"4 سنوات - بكالوريوس طيران - رتبة ملازم طيار",conds:["مصري الجنسية","ثانوية عامة علمي","ألا يزيد السن عن 21 سنة","سلامة النظر واللياقة الطبية العالية","ألا يقل الطول عن 165 سم","اجتياز الكشف الطبي الجوي"],papers:["شهادة الميلاد","شهادة الثانوية","صورة البطاقة","صحيفة الحالة الجنائية","قيد عائلي","صور شخصية"]},
+{icon:"🛡️",name:"كلية الدفاع الجوي",type:"وزارة الدفاع",study:"4 سنوات - بكالوريوس علوم دفاع جوي - رتبة ملازم",conds:["مصري الجنسية","ثانوية عامة علمي رياضة","ألا يزيد السن عن 21 سنة","اللياقة الطبية والبدنية","ألا يقل الطول عن 170 سم"],papers:["شهادة الميلاد","شهادة الثانوية","صورة البطاقة","صحيفة الحالة الجنائية","قيد عائلي","صور شخصية"]},
+{icon:"⚙️",name:"الكلية الفنية العسكرية",type:"وزارة الدفاع",study:"5 سنوات - بكالوريوس هندسة - رتبة ملازم أول مهندس",conds:["مصري الجنسية","ثانوية عامة علمي رياضة بمجموع عالي","ألا يزيد السن عن 21 سنة","اللياقة الطبية","ألا يقل الطول عن 170 سم"],papers:["شهادة الميلاد","شهادة الثانوية","صورة البطاقة","صحيفة الحالة الجنائية","قيد عائلي","صور شخصية"]},
+{icon:"🩺",name:"كلية الطب العسكري",type:"وزارة الدفاع",study:"6 سنوات - بكالوريوس طب وجراحة - رتبة ملازم أول طبيب",conds:["مصري الجنسية","ثانوية عامة علمي علوم بمجموع عالي","ألا يزيد السن عن 21 سنة","اللياقة الطبية","ألا يقل الطول عن 170 سم"],papers:["شهادة الميلاد","شهادة الثانوية","صورة البطاقة","صحيفة الحالة الجنائية","قيد عائلي","صور شخصية"]},
+{icon:"🔧",name:"المعهد الفني للقوات المسلحة",type:"وزارة الدفاع",study:"سنتان - دبلوم فني - رتبة ملازم فني",conds:["مصري الجنسية","ثانوية عامة علمي / دبلوم صناعي","ألا يزيد السن عن 21 سنة","اللياقة الطبية والبدنية"],papers:["شهادة الميلاد","شهادة الثانوية / الدبلوم","صورة البطاقة","صحيفة الحالة الجنائية","قيد عائلي","صور شخصية"]},
+{icon:"👮‍♀️",name:"معهد معاوني الأمن",type:"وزارة الداخلية",study:"18 شهر - معاون أمن ثالث",conds:["مصري الجنسية","الحصول على الشهادة الإعدادية","ألا يقل السن عن 19 ولا يزيد عن 25 سنة","اللياقة الطبية والبدنية","ألا يقل الطول عن 170 للذكور و 160 للإناث"],papers:["شهادة الميلاد المميكنة","شهادة الإعدادية","صورة البطاقة","صحيفة الحالة الجنائية","قيد عائلي","موافقة ولي الأمر"]}
+];
+let grid=document.getElementById('cols');
+colleges.forEach(c=>{
+let b=document.createElement('button'); b.className='col-btn'; b.innerHTML=`<span>${c.icon}</span>${c.name}`;
+b.onclick=()=>{
+document.getElementById('details').style.display='block';
+document.getElementById('cName').textContent=c.name;
+document.getElementById('tags').innerHTML=`<span class="tag">${c.type}</span><span class="tag">${c.study.split('-')[0]}</span>`;
+document.getElementById('study').textContent=c.study;
+document.getElementById('conds').innerHTML=c.conds.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('papersList').innerHTML=c.papers.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('wa').href='https://wa.me/201013747726?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار عن التقديم في '+c.name);
+document.getElementById('details').scrollIntoView({behavior:'smooth'});
+};
+grid.appendChild(b);
+});
+</script>
+</body>
+</html>
