@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات التموين - ثقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#080808;color:#fff;text-align:center}
+header{background:#fff;padding:15px;border-bottom:5px solid #D6AD60} header h1{font-family:'Cairo';font-weight:900;color:#000;font-size:85px;line-height:1.3;letter-spacing:18px;padding-right:18px;margin:0} header p{color:#555;font-weight:bold;margin:0}
+main{max-width:1100px;margin:auto;padding:30px 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0} .srv{background:#1c1c1c;border:2px solid #D6AD60;padding:20px 10px;border-radius:14px;cursor:pointer;font-weight:bold;font-size:16px;color:#fff} .srv:hover{background:#D6AD60;color:#000} .srv span{font-size:35px;display:block;margin-bottom:8px}
+#details{display:none;background:#fff;color:#222;padding:25px;border-radius:14px;margin-top:20px;text-align:right} #details h2{color:#101C35}
+.wa{display:block;background:#25D366;color:#fff;text-decoration:none;padding:15px;border-radius:10px;text-align:center;font-weight:bold;margin-top:15px}
+.home{display:inline-block;background:#D6AD60;color:#000;text-decoration:none;padding:13px 25px;border-radius:8px;margin-top:25px;font-weight:bold}
+@media(max-width:600px){header h1{font-size:60px;letter-spacing:10px} .grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header onclick="location.href='index.html'"><h1>ثقة</h1><p>خدمات التموين - كل خدمات بطاقة التموين</p></header>
+<main>
+<h2 style="color:#D6AD60">اختر خدمة التموين اللي محتاجها</h2>
+<div class="grid" id="grid"></div>
+<section id="details">
+<h2 id="sName"></h2>
+<h3>الأوراق المطلوبة:</h3><ul id="papers"></ul>
+<h3>ملحوظة:</h3><p id="note"></p>
+<a id="wa" class="wa" target="_blank">اطلب الخدمة دي واتساب</a>
+</section>
+<a href="index.html" class="home">⬅ العودة للصفحة الرئيسية</a>
+</main>
+<script>
+const services=[
+{icon:"🆕",name:"استخراج بطاقة تموين جديدة",papers:["صورة بطاقة الرقم القومي للزوج والزوجة","صورة قسيمة الزواج","رقم موبايل مسجل باسم صاحب البطاقة","صورة شهادة ميلاد الأبناء"],note:"للمتزوج حديثاً وغير مقيد في أي بطاقة، أو من تم حذفه من بطاقة أهله."},
+{icon:"💳",name:"بدل فاقد لبطاقة التموين",papers:["صورة بطاقة الرقم القومي","رقم موبايل مسجل باسم صاحب البطاقة","محضر فقد في القسم"],note:"بنعملك بدل فاقد وبتستلم بطاقة جديدة بنفس الأفراد."},
+{icon:"🔧",name:"بدل تالف لبطاقة التموين",papers:["صورة بطاقة الرقم القومي","البطاقة التالفة نفسها","رقم موبايل مسجل باسم صاحب البطاقة"],note:"لو البطاقة اتكسرت أو الشريحة مش شغالة."},
+{icon:"👶",name:"إضافة مواليد",papers:["صورة بطاقة الرقم القومي للأب والأم","شهادة ميلاد المولود","رقم بطاقة التموين"],note:"الإضافة حسب قرارات وزارة التموين للفئات المستحقة."},
+{icon:"👨‍👩‍👧",name:"فصل اجتماعي",papers:["صورة بطاقة الرقم القومي","صورة قسيمة الزواج","رقم موبايل مسجل باسمك","صورة بطاقة تموين الأهل"],note:"فصل الزوج من بطاقة أهله وعمل بطاقة مستقلة بعد الزواج."},
+{icon:"🚚",name:"نقل من محافظة لمحافظة",papers:["صورة بطاقة الرقم القومي بالعنوان الجديد","رقم بطاقة التموين","رقم موبايل مسجل"],note:"لازم البطاقة الشخصية تكون متغيرة على العنوان الجديد."},
+{icon:"✏️",name:"تحديث بيانات / إضافة رقم موبايل",papers:["صورة بطاقة الرقم القومي","رقم بطاقة التموين","رقم موبايل مسجل باسمك"],note:"تحديث رقم الموبايل عشان توصلك رسايل التموين."},
+{icon:"🗑️",name:"حذف فرد متوفي أو مسافر",papers:["صورة بطاقة الرقم القومي","شهادة الوفاة للمتوفي","رقم بطاقة التموين"],note:"الحذف مهم عشان متتعرضش لغرامة."},
+{icon:"🔍",name:"الاستعلام عن بطاقة التموين",papers:["رقم بطاقة التموين أو الرقم القومي"],note:"بنستعلملك عن حالة البطاقة والأفراد والخبز والتموين."}
+];
+let g=document.getElementById('grid');
+services.forEach(s=>{
+let b=document.createElement('button'); b.className='srv'; b.innerHTML=`<span>${s.icon}</span>${s.name}`;
+b.onclick=()=>{document.getElementById('details').style.display='block';document.getElementById('sName').textContent=s.name;document.getElementById('note').textContent=s.note;document.getElementById('papers').innerHTML=s.papers.map(x=>`<li>${x}</li>`).join('');document.getElementById('wa').href='https://wa.me/201013747726?text='+encodeURIComponent('السلام عليكم، أريد خدمة '+s.name+' في التموين');document.getElementById('details').scrollIntoView({behavior:'smooth'});};
+g.appendChild(b);
+});
+</script>
+</body>
+</html>

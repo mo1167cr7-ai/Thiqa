@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الجامعات والكليات - ثقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#080808;color:#fff;text-align:center}
+header{background:#fff;padding:15px;border-bottom:5px solid #D6AD60} header h1{font-family:'Cairo';font-weight:900;color:#000;font-size:85px;line-height:1.3;letter-spacing:18px;padding-right:18px;margin:0} header p{color:#555;font-weight:bold;margin:0}
+main{max-width:1100px;margin:auto;padding:30px 15px}
+.cat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} .cat button{background:#1a1a1a;color:#fff;border:2px solid #D6AD60;padding:20px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer} .cat button:hover{background:#D6AD60;color:#000}
+input{width:100%;padding:14px;border-radius:10px;border:2px solid #D6AD60;font-size:16px;margin:20px 0}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px} .uni{background:#1c1c1c;border-right:4px solid #D6AD60;padding:16px;border-radius:10px;cursor:pointer;font-weight:bold} .uni:hover{background:#D6AD60;color:#000}
+#info{display:none;background:#fff;color:#222;padding:25px;border-radius:14px;margin-top:20px;text-align:right}
+.fac{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} .fac span{background:#101C35;color:#fff;padding:8px 14px;border-radius:20px;font-size:14px}
+.wa{display:block;background:#25D366;color:#fff;text-decoration:none;padding:15px;border-radius:10px;text-align:center;font-weight:bold;margin-top:15px}
+.home{display:inline-block;background:#D6AD60;color:#000;text-decoration:none;padding:13px 25px;border-radius:8px;margin-top:25px;font-weight:bold}
+@media(max-width:600px){header h1{font-size:60px;letter-spacing:10px} .cat,.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header onclick="location.href='index.html'"><h1>ثقة</h1><p>ثقتكم مسؤوليتنا وخدمتكم هدفنا</p></header>
+<main>
+<h2 style="color:#D6AD60">الجامعات والكليات</h2><p>اختر النوع وابحث عن الجامعة وشوف كل كلياتها</p>
+<div class="cat"><button onclick="show('gov')">الجامعات الحكومية</button><button onclick="show('private')">الجامعات الخاصة</button><button onclick="show('national')">الجامعات الأهلية</button></div>
+<input id="search" placeholder="ابحث عن جامعة..." oninput="filterList()">
+<h3 id="title" style="color:#D6AD60"></h3><div id="list" class="list"></div>
+<section id="info">
+<h2 id="name"></h2>
+<h3>الكليات المتاحة في الجامعة دي:</h3>
+<div id="facList" class="fac"></div>
+<p><b>الأوراق المطلوبة:</b> شهادة الثانوية الأصلية + شهادة الميلاد المميكنة + صورة البطاقة + 6 صور شخصية + بطاقة الترشيح + نموذج 2 جند للذكور</p>
+<p style="background:#FFF6E5;padding:10px;border-radius:8px">تنبيه: الكليات والمصاريف بتتغير كل سنة، راجع الإعلان الرسمي للجامعة.</p>
+<a id="wa" class="wa" target="_blank">تواصل واتساب للاستفسار عن الكلية دي</a>
+</section>
+<a href="index.html" class="home">العودة للرئيسية</a>
+</main>
+<script>
+const data={
+gov:["جامعة القاهرة","جامعة عين شمس","جامعة الأزهر","جامعة سوهاج","جامعة أسيوط","جامعة المنصورة","جامعة الإسكندرية","جامعة بني سويف","جامعة المنيا","جامعة جنوب الوادي","جامعة الزقازيق","جامعة طنطا","جامعة دمنهور","جامعة كفر الشيخ","جامعة بنها","جامعة المنوفية","جامعة الفيوم","جامعة بورسعيد","جامعة السويس","جامعة أسوان","جامعة الأقصر","جامعة الوادي الجديد","جامعة دمياط","جامعة مدينة السادات"],
+private:["جامعة 6 أكتوبر","جامعة أكتوبر للعلوم الحديثة والآداب","جامعة مصر للعلوم والتكنولوجيا","جامعة مصر الدولية","الجامعة الألمانية بالقاهرة","جامعة الأهرام الكندية","الجامعة البريطانية في مصر","الجامعة الحديثة للتكنولوجيا والمعلومات","جامعة سيناء","جامعة فاروس بالإسكندرية","جامعة النهضة ببني سويف","جامعة المستقبل","الجامعة المصرية الروسية","جامعة الدلتا للعلوم والتكنولوجيا","جامعة هليوبوليس","جامعة الجيزة الجديدة","جامعة دراية","جامعة بدر","جامعة حورس","الجامعة المصرية الصينية","جامعة ميريت","جامعة سفنكس","جامعة السلام","جامعة بدر بأسيوط","جامعة الصالحية الجديدة","جامعة الحياة","جامعة مايو","جامعة الريادة للعلوم والتكنولوجيا","جامعة الابتكار","جامعة المدينة بالقاهرة","جامعة رشيد","جامعة باديا","جامعة وادي النيل بالفيوم","جامعة اللوتس","جامعة العبور للعلوم والتكنولوجيا","جامعة ممفيس","جامعة شرق العاصمة","جامعة مصر الجديدة"],
+national:["جامعة الملك سلمان الدولية","جامعة العلمين الدولية","جامعة الجلالة","جامعة المنصورة الجديدة","الجامعة المصرية للتعلم الإلكتروني الأهلية","جامعة النيل الأهلية","الجامعة الأهلية الفرنسية في مصر","جامعة مصر للمعلوماتية","جامعة حلوان الأهلية","جامعة المنصورة الأهلية","جامعة بنها الأهلية","جامعة المنوفية الأهلية","جامعة بني سويف الأهلية","جامعة أسيوط الأهلية","جامعة جنوب الوادي الأهلية","جامعة المنيا الأهلية","جامعة شرق بورسعيد الأهلية","جامعة الإسكندرية الأهلية","جامعة الزقازيق الأهلية","جامعة الإسماعيلية الجديدة الأهلية","جامعة السويس الأهلية","جامعة دمنهور الأهلية","جامعة القاهرة الأهلية","جامعة عين شمس الأهلية","جامعة سوهاج الأهلية","جامعة كفر الشيخ الأهلية","جامعة الوادي الجديد الأهلية","جامعة الفيوم الأهلية","جامعة طنطا الأهلية","جامعة الأقصر الأهلية","جامعة دمياط الأهلية","جامعة مدينة السادات الأهلية"]
+};
+
+// كل الكليات - الأهلية بالذات كاملة
+const allFacNational = ["الطب البشري","طب الأسنان","الصيدلة","العلاج الطبيعي","التمريض","الهندسة","الحاسبات والذكاء الاصطناعي","العلوم","الطب البيطري","الزراعة","إدارة الأعمال","التجارة","الحقوق","الآداب","التربية","الإعلام","الفنون والتصميم","السياحة والفنادق","علوم الرياضة"];
+const allFacPrivate = ["الطب البشري","طب الأسنان","الصيدلة","العلاج الطبيعي","الهندسة","الحاسبات والمعلومات","إدارة الأعمال","الإعلام","الألسن واللغات","الفنون والتصميم","التمريض","العلوم الصحية","الحقوق","الآداب","التربية","السياحة والفنادق"];
+const allFacGov = ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","العلوم","التجارة","الحقوق","الآداب","التربية","الزراعة","الطب البيطري","التمريض","الإعلام","دار العلوم","السياحة والفنادق","التربية الرياضية"];
+
+// كليات مخصصة لأهم الجامعات الأهلية
+const special = {
+"جامعة سوهاج الأهلية": ["الطب البشري","الصيدلة","الهندسة","الحاسبات والذكاء الاصطناعي","العلوم","التمريض","إدارة الأعمال","الآداب","التربية"],
+"جامعة القاهرة الأهلية": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","إدارة الأعمال","الحقوق","الآداب","الإعلام"],
+"جامعة عين شمس الأهلية": ["الطب البشري","الهندسة","الحاسبات","إدارة الأعمال","الآداب","العلوم"],
+"جامعة الملك سلمان الدولية": ["الطب البشري","طب الأسنان","الصيدلة","الطب البيطري","الهندسة","الحاسبات","العلوم","السياحة والفنادق","الفنون والتصميم","الزراعة الصحراوية"],
+"جامعة العلمين الدولية": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","إدارة الأعمال","الفنون والتصميم","القانون الدولي"],
+"جامعة الجلالة": ["الطب البشري","طب الأسنان","الصيدلة","العلاج الطبيعي","الهندسة","الحاسبات","إدارة الأعمال","الفنون والتصميم","التمريض"],
+"جامعة المنصورة الجديدة": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","العلوم","إدارة الأعمال","الحقوق","التمريض"],
+"جامعة أسيوط الأهلية": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","التمريض","إدارة الأعمال","الألسن"],
+"جامعة المنيا الأهلية": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","إدارة الأعمال"],
+"جامعة بني سويف الأهلية": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","التمريض","إدارة الأعمال","الآداب"],
+"جامعة الزقازيق الأهلية": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","إدارة الأعمال","التمريض"],
+"جامعة الإسكندرية الأهلية": ["الطب البشري","طب الأسنان","الصيدلة","الهندسة","الحاسبات","إدارة الأعمال","العلوم"],
+"جامعة حلوان الأهلية": ["الهندسة","الحاسبات","إدارة الأعمال","الفنون والتصميم","العلوم الإنسانية"],
+"جامعة مصر للمعلوماتية": ["الهندسة","الحاسبات والذكاء الاصطناعي","إدارة الأعمال","الفنون الرقمية"]
+};
+
+let current='gov';
+function show(t){current=t;document.getElementById('title').textContent=t=='gov'?'الجامعات الحكومية':t=='private'?'الجامعات الخاصة':'الجامعات الأهلية';document.getElementById('info').style.display='none';document.getElementById('search').value='';render(data[t]);}
+function render(arr){let l=document.getElementById('list');l.innerHTML='';arr.forEach(n=>{let d=document.createElement('div');d.className='uni';d.textContent=n;d.onclick=()=>select(n);l.appendChild(d);});}
+function filterList(){let q=document.getElementById('search').value;render(data[current].filter(x=>x.includes(q)));}
+function select(n){
+ document.getElementById('info').style.display='block';
+ document.getElementById('name').textContent=n;
+ let facs = special[n] || (current=='national' ? allFacNational : current=='private' ? allFacPrivate : allFacGov);
+ let box=document.getElementById('facList'); box.innerHTML='';
+ facs.forEach(f=>{let s=document.createElement('span'); s.textContent=f; s.onclick=()=>{document.getElementById('wa').href='https://wa.me/201013747726?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار عن كلية '+f+' في '+n); document.getElementById('wa').scrollIntoView({behavior:'smooth'});}; box.appendChild(s);});
+ document.getElementById('wa').href='https://wa.me/201013747726?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار عن التقديم في '+n);
+ document.getElementById('info').scrollIntoView({behavior:'smooth'});
+}
+show('gov');
+</script>
+</body>
+</html>

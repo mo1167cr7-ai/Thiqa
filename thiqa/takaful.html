@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>تكافل وكرامة - ثقة</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#080808;color:#fff;text-align:center} header{background:#fff;padding:15px;border-bottom:5px solid #D6AD60} header h1{font-family:'Cairo';font-weight:900;color:#000;font-size:85px;line-height:1.3;letter-spacing:18px;padding-right:18px;margin:0} header p{color:#555;font-weight:bold;margin:0} main{max-width:1100px;margin:auto;padding:30px 15px} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0} .srv{background:#1c1c1c;border:2px solid #D6AD60;padding:20px 10px;border-radius:14px;cursor:pointer;font-weight:bold;font-size:16px;color:#fff} .srv:hover{background:#D6AD60;color:#000} .srv span{font-size:35px;display:block;margin-bottom:8px} #details{display:none;background:#fff;color:#222;padding:25px;border-radius:14px;margin-top:20px;text-align:right} #details h2{color:#101C35} .wa{display:block;background:#25D366;color:#fff;text-decoration:none;padding:15px;border-radius:10px;text-align:center;font-weight:bold;margin-top:15px} .home{display:inline-block;background:#D6AD60;color:#000;text-decoration:none;padding:13px 25px;border-radius:8px;margin-top:25px;font-weight:bold} @media(max-width:600px){header h1{font-size:60px;letter-spacing:10px} .grid{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body><header onclick="location.href='index.html'"><h1>ثقة</h1><p>تكافل وكرامة - وزارة التضامن</p></header><main><h2 style="color:#D6AD60">اختر الخدمة اللي محتاجها</h2><div class="grid" id="grid"></div><section id="details"><h2 id="sName"></h2><h3>الأوراق المطلوبة:</h3><ul id="papers"></ul><h3>ملحوظة:</h3><p id="note"></p><a id="wa" class="wa" target="_blank">اطلب الخدمة دي واتساب</a></section><a href="index.html" class="home">⬅ العودة للرئيسية</a></main>
+<script>
+const services=[
+{icon:"🆕",name:"التقديم على تكافل وكرامة",papers:["صورة بطاقة الزوج والزوجة","صور شهادات ميلاد الأبناء","إثبات قيد من المدارس","صورة قسيمة الزواج"],note:"التقديم في الشؤون الاجتماعية حسب حالتك."},
+{icon:"🔍",name:"الاستعلام عن تكافل وكرامة",papers:["الرقم القومي"],note:"بنستعلملك عن حالة الطلب - ساري / مرفوض / تحت الفحص."},
+{icon:"💳",name:"بدل فاقد فيزا تكافل وكرامة",papers:["صورة البطاقة","رقم الفيزا القديمة لو موجود"],note:"استخراج بدل فاقد للفيزا."},
+{icon:"✏️",name:"تحديث بيانات",papers:["صورة البطاقة","الأوراق الجديدة اللي اتغيرت"],note:"تحديث عنوان أو إضافة مولود أو تغيير حالة."},
+{icon:"📝",name:"عمل تظلم",papers:["صورة البطاقة","سبب الرفض"],note:"عمل تظلم لو الطلب اترفض."},
+{icon:"💰",name:"الاستعلام عن الصرف",papers:["الرقم القومي","رقم الفيزا"],note:"نعرفلك نزل لك قبض ولا لسه وقيمته كام."},
+{icon:"👶",name:"إضافة مولود",papers:["شهادة ميلاد المولود","صورة بطاقة الأب والأم"],note:"إضافة مولود جديد على المعاش."},
+{icon:"🔁",name:"فك حظر / إعادة تفعيل",papers:["صورة البطاقة","سبب الحظر"],note:"لو الفيزا اتوقفت بنشوفلك السبب والحل."},
+{icon:"❓",name:"معرفة سبب الرفض",papers:["الرقم القومي"],note:"بنستعلملك ليه اترفضت وازاي تصلح الورق."}
+];
+let g=document.getElementById('grid'); services.forEach(s=>{let b=document.createElement('button'); b.className='srv'; b.innerHTML=`<span>${s.icon}</span>${s.name}`; b.onclick=()=>{document.getElementById('details').style.display='block';document.getElementById('sName').textContent=s.name;document.getElementById('note').textContent=s.note;document.getElementById('papers').innerHTML=s.papers.map(x=>`<li>${x}</li>`).join('');document.getElementById('wa').href='https://wa.me/201013747726?text='+encodeURIComponent('السلام عليكم، أريد خدمة '+s.name+' في تكافل وكرامة');document.getElementById('details').scrollIntoView({behavior:'smooth'});}; g.appendChild(b);});
+</script></body></html>
